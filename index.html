@@ -166,7 +166,7 @@
           document.getElementById('welcomeText').textContent = 'Welcome, ' + fullName + '. Your account is active.';
           showPage('dashboard');
         } else {
-          setStatus('registerStatus','Registration request submitted. Supabase may require SMS phone verification before you can log in. Check your phone and complete verification if prompted.','success');
+          setStatus('registerStatus',' Registration submitted. Please check your email for a confirmation link before logging in. .','success');
         }
       } catch (error) {
         setStatus('registerStatus', friendlyError(error), 'error');
