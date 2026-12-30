@@ -181,7 +181,7 @@
         const email = document.getElementById('loginEmail').value.trim().toLowerCase();
 const password = document.getElementById('loginPassword').value;
         
-        const { data, error } = await supabaseClient.auth.signInWithPassword({ phone, password });
+  const { data, error } = await supabaseClient.auth.signInWithPassword({ email, password });
         if (error) throw error;
         const userName = data.user?.user_metadata?.full_name || 'Member';
         document.getElementById('welcomeText').textContent = 'Welcome, ' + userName + '. You are signed in.';
