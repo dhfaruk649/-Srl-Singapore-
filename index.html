@@ -153,7 +153,7 @@
         const fullName = document.getElementById('fullName').value.trim();
         const phone = cleanPhone(document.getElementById('countryCode').value, document.getElementById('mobile').value);
         const password = document.getElementById('password').value;
-        const email = document.getElementById('email').value.trim();
+      const email = document.getElementById('email').value.trim().toLowerCase();
         const referralCode = document.getElementById('referralCode').value.trim();
 
         const options = { data: { full_name: fullName, phone: phone, referral_code: referralCode || null } };
