@@ -166,7 +166,7 @@
           document.getElementById('welcomeText').textContent = 'Welcome, ' + fullName + '. Your account is active.';
           showPage('dashboard');
         } else {
-          setStatus('registerStatus',' Registration submitted. Please check your email for a confirmation link before logging in. .','success');
+          setStatus('registerStatus','Registration submitted. If email confirmation is required, please confirm your email before logging in.','success');
         }
       } catch (error) {
         setStatus('registerStatus', friendlyError(error), 'error');
