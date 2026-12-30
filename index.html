@@ -155,7 +155,7 @@
         const email = document.getElementById('email').value.trim();
         const referralCode = document.getElementById('referralCode').value.trim();
         const options = { data: { full_name: fullName, email_optional: email || null, referral_code: referralCode || null } };
-        const { data, error } = await supabaseClient.auth.signUp({ phone, password, options });
+        const { data, error } = await supabaseClient.auth.signUp({ email, password, options });
         if (error) throw error;
         if (data.session) {
           setStatus('registerStatus','Registration successful. Your account is signed in.','success');
