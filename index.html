@@ -178,8 +178,9 @@
       button.disabled = true; button.textContent = 'Please wait...';
       setStatus('loginStatus','Signing in...');
       try {
-        const phone = cleanPhone(document.getElementById('loginCountryCode').value, document.getElementById('loginMobile').value);
-        const password = document.getElementById('loginPassword').value;
+        const email = document.getElementById('loginEmail').value.trim().toLowerCase();
+const password = document.getElementById('loginPassword').value;
+        
         const { data, error } = await supabaseClient.auth.signInWithPassword({ phone, password });
         if (error) throw error;
         const userName = data.user?.user_metadata?.full_name || 'Member';
