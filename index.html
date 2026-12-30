@@ -141,8 +141,8 @@
     function friendlyError(error) {
       const msg = error && error.message ? error.message : String(error);
       if (/phone.*not.*enabled|phone provider|sms/i.test(msg)) return msg + ' Please check Supabase Authentication > Providers > Phone and SMS settings.';
-      if (/invalid login credentials/i.test(msg)) return 'Mobile number or password is incorrect.';
-      if (/user already registered|already been registered/i.test(msg)) return 'This mobile number is already registered. Please use Member Login.';
+      if (/invalid login credentials/i.test(msg)) return 'Email address or password is incorrect.';
+if (/user already registered|already been registered/i.test(msg)) return 'This email address is already registered. Please use Member Login.';
       return msg;
     }
 
