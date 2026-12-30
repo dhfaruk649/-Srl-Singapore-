@@ -80,6 +80,21 @@
     </section>
 
     <section id="login" class="card hidden">
+  <h2>Member Login</h2>
+  <form id="loginForm">
+    <label for="loginEmail">Email address *</label>
+    <input id="loginEmail" type="email" required autocomplete="email" placeholder="Enter your email address">
+
+    <label for="loginPassword">Password *</label>
+    <input id="loginPassword" type="password" required autocomplete="current-password" placeholder="Your password">
+
+    <div class="actions">
+      <button class="primary" id="loginButton" type="submit">Login</button>
+      <button class="secondary" type="button" onclick="showPage('home')">Back to Home</button>
+    </div>
+  </form>
+  <div id="loginStatus" class="status" role="status" aria-live="polite"></div>
+</section>
       <h2>Member Login</h2>
       <form id="loginForm">
         <label for="login email  *</label>
