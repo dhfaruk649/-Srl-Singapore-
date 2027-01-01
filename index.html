@@ -213,7 +213,7 @@ referred_by:referralCode||null
 
 if(error) throw error;
 
-if(data.user){
+if(data){
 if(data.session){
 document.getElementById('welcomeText').textContent='Welcome, '+fullName+'.';
 document.getElementById('memberPhone').textContent='Mobile: '+phone;
