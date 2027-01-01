@@ -258,7 +258,7 @@ document.getElementById('welcomeText').textContent=
 'Welcome, '+(data.user.user_metadata.full_name||'Member')+'.';
 document.getElementById('memberPhone').textContent='Mobile: '+phone;
 showPage('dashboard');
-loadMemberDashboard(user);
+loadMemberDashboard(data.user);
 
 }catch(error){
 setStatus('loginStatus',friendlyError(error),'error');
@@ -285,6 +285,8 @@ document.getElementById('welcomeText').textContent=
 document.getElementById('memberPhone').textContent=
 'Mobile: '+(user.user_metadata.mobile||'');
 showPage('dashboard');
+  showPage('dashboard');
+loadMemberDashboard(user);
 }
 });
 
