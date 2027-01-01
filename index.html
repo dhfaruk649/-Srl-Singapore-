@@ -254,9 +254,7 @@ password:password
 
 if(error) throw error;
 
-document.getElementById('welcomeText').textContent=
-'Welcome, '+(data.user.user_metadata.full_name||'Member')+'.';
-document.getElementById('memberPhone').textContent='Mobile: '+phone;
+
 showPage('dashboard');
 loadMemberDashboard(data.user);
 
