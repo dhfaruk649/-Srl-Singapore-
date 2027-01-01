@@ -296,7 +296,31 @@ async function loadMemberDashboard(user){
     .select('member_id, full_name, mobile, referral_code, membership_plan')
     .eq('mobile', user.user_metadata.mobile || user.user_metadata.phone)
     .maybeSingle();
+  if(error){
+    console.error('Dashboard error:',error.message);
+    return;
+  }
 
+  if(!data){
+    alert('Member information not found.');
+    return;
+  }
+
+  document.getElementById('memberId').textContent =
+    data.member_id || 'Not available';
+
+  document.getElementById('memberName').textContent =
+    data.full_name || 'Not available';
+
+  document.getElementById('memberPhone').textContent =
+    'Mobile: '+(data.mobile || '');
+
+  document.getElementById('memberReferral').textContent =
+    data.referral_code || 'Not available';
+
+  document.getElementById('memberPlan').textContent =
+    data.membership_plan || 'Single';
+}
   if(error){
     console.error(error);
     return;
