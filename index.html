@@ -286,6 +286,32 @@ document.getElementById('memberPhone').textContent=
 showPage('dashboard');
 }
 });
+
+async function loadMemberDashboard(user){
+  document.getElementById('welcomeText').textContent =
+    'Welcome, '+(user.user_metadata.full_name||'Member')+'.';
+
+  const {data,error} = await supabaseClient
+    .from('members')
+    .select('member_id, full_name, mobile, referral_code, membership_plan')
+    .eq('mobile', user.user_metadata.mobile || user.user_metadata.phone)
+    .maybeSingle();
+
+  if(error){
+    console.error(error);
+    return;
+  }
+
+  if(!data) return;
+
+  document.getElementById('memberId').textContent = data.member_id || 'Pending';
+  document.getElementById('memberName').textContent = data.full_name || '';
+  document.getElementById('memberPhone').textContent = data.mobile || '';
+  document.getElementById('memberReferral').textContent = data.referral_code || 'Pending';
+  document.getElementById('memberPlan').textContent = data.membership_plan || 'Single';
+}
+
+  
 </script>
 
 </body>
