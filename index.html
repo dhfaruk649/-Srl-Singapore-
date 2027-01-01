@@ -280,10 +280,7 @@ showPage('home');
 supabaseClient.auth.getSession().then(({data})=>{
 if(data.session){
 const user=data.session.user;
-document.getElementById('welcomeText').textContent=
-'Welcome, '+(user.user_metadata.full_name||'Member')+'.';
-document.getElementById('memberPhone').textContent=
-'Mobile: '+(user.user_metadata.mobile||'');
+
 showPage('dashboard');
 loadMemberDashboard(user);
 }
